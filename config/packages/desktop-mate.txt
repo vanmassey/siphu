@@ -1,0 +1,7 @@
+# Proposed Siphu desktop seed. Not yet installed by bootstrap.
+# Audit the full transitive dependency closure before release.
+mate-desktop-environment-core
+lightdm
+network-manager
+network-manager-gnome
+synaptic
