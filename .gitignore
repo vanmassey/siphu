@@ -3,3 +3,12 @@
 *.raw
 /result
 *.log
+build/
+*.img
+*.qcow2
+*.vdi
+*.vmdk
+*.deb
+*.dsc
+*.changes
+*.buildinfo
