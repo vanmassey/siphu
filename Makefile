@@ -25,6 +25,8 @@ bootstrap: check-deps
 	@if [ ! -f build/.bootstrap-complete ] || [ ! -s "$(ROOTFS)/etc/os-release" ]; then \
 		set -e; \
 		mkdir -p build; \
+		$(SUDO) rm -rf "$(ROOTFS)"; \
+		rm -f build/.desktop-complete build/.kernel-complete; \
 		$(SUDO) sh scripts/bootstrap-rootfs.sh "$(ROOTFS)"; \
 		touch build/.bootstrap-complete; \
 	else echo "Debian root filesystem already bootstrapped."; fi
