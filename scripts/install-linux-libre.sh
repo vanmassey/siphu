@@ -46,6 +46,10 @@ if grep -Eiq 'Components:.*(contrib|non-free)' "$SOURCE"; then
 fi
 
 echo "Freesh key fingerprints and source configuration verified"
+# The minimal rootfs does not contain gpgv, which dpkg requires to configure
+# the Freesh keyring package. Install it from Debian main first.
+chroot "$ROOTFS" apt-get update
+chroot "$ROOTFS" apt-get install --yes gpgv
 cp "$DEB" "$ROOTFS/tmp/freesh-archive-keyring.deb"
 chroot "$ROOTFS" dpkg -i /tmp/freesh-archive-keyring.deb
 rm -f "$ROOTFS/tmp/freesh-archive-keyring.deb"
