@@ -64,5 +64,14 @@ if [ -z "$KERNEL" ]; then
     exit 1
 fi
 
+if ! find "$ROOTFS/boot" -maxdepth 1 -type f -name "vmlinuz-*" -print -quit | grep -q .; then
+    echo "The linux-libre package is recorded, but no kernel image exists in $ROOTFS/boot" >&2
+    exit 1
+fi
+if ! find "$ROOTFS/boot" -maxdepth 1 -type f -name "initrd.img-*" -print -quit | grep -q .; then
+    echo "The linux-libre package is recorded, but no initramfs exists in $ROOTFS/boot" >&2
+    exit 1
+fi
+
 echo "Installed GNU Linux-libre kernel package version: $KERNEL"
-echo "Review initramfs contents and boot configuration before producing an image."
+echo "Kernel image and initramfs are present in $ROOTFS/boot."
