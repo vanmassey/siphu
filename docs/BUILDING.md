@@ -22,7 +22,7 @@ The bootstrap script requires root privileges and a network connection.
 From the repository root:
 
 ```sh
-sudo scripts/bootstrap-rootfs.sh ./build/rootfs
+sudo sh scripts/bootstrap-rootfs.sh ./build/rootfs
 ```
 
 The script uses Debian's debootstrap with `main` as the only component and
