@@ -22,7 +22,7 @@ jobs:
           sh -n scripts/install-linux-libre.sh
           sh -n scripts/check-initramfs.sh
           sh -n scripts/test-qemu-boot.sh
-          python3 -m py_compile scripts/check-apt-policy.py
+          python3 -m py_compile scripts/check-apt-policy.py scripts/audit-package-licenses.py
 
       - name: Check repository APT policy
         run: |
@@ -65,6 +65,7 @@ jobs:
           if [ -d "$RUNNER_TEMP/siphu-rootfs/var/lib/dpkg" ]; then
             sudo chroot "$RUNNER_TEMP/siphu-rootfs" dpkg-query -W -f='${binary:Package}\t${Version}\n' | sort > "$RUNNER_TEMP/siphu-packages.tsv"
             cp "$RUNNER_TEMP/siphu-rootfs/etc/apt/sources.list" "$RUNNER_TEMP/siphu-sources.list" || true
+            python3 scripts/audit-package-licenses.py "$RUNNER_TEMP/siphu-rootfs" > "$RUNNER_TEMP/siphu-license-inventory.tsv"
           fi
 
       - name: Upload build manifest
@@ -75,4 +76,5 @@ jobs:
           path: |
             ${{ runner.temp }}/siphu-packages.tsv
             ${{ runner.temp }}/siphu-sources.list
+            ${{ runner.temp }}/siphu-license-inventory.tsv
           if-no-files-found: ignore
