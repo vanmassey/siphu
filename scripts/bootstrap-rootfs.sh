@@ -14,20 +14,7 @@ ROOTFS=$(realpath -m "$1")
 CODENAME=trixie
 MIRROR=${SIPHU_DEBIAN_MIRROR:-https://deb.debian.org/debian}
 DEBOOTSTRAP_BIN=$(command -v debootstrap)
-TMP=$(mktemp -d)
-trap 'rm -rf "$TMP"' EXIT HUP INT TERM
-
-# Older host distributions may ship debootstrap without a Trixie script.
-# Use the official Debian package privately instead of modifying the host OS.
-if [ ! -f /usr/share/debootstrap/scripts/trixie ]; then
-    echo "Host debootstrap lacks the Trixie script; downloading Debian debootstrap 1.0.141"
-    wget --https-only -O "$TMP/debootstrap.deb" \\
-        https://deb.debian.org/debian/pool/main/d/debootstrap/debootstrap_1.0.141_all.deb
-    dpkg-deb -x "$TMP/debootstrap.deb" "$TMP/debootstrap"
-    DEBOOTSTRAP_BIN="$TMP/debootstrap/usr/sbin/debootstrap"
-    DEBOOTSTRAP_DIR="$TMP/debootstrap/usr/share/debootstrap"
-    export DEBOOTSTRAP_DIR
-fi
+SCRIPT="$(dirname "$0")/debootstrap-trixie"
 
 if [ -e "$ROOTFS" ] && [ -n "$(find "$ROOTFS" -mindepth 1 -maxdepth 1 -print -quit)" ]; then
     echo "Refusing to bootstrap into a non-empty directory: $ROOTFS" >&2
@@ -37,7 +24,7 @@ fi
 mkdir -p "$ROOTFS"
 echo "Bootstrapping Debian 13 ($CODENAME), amd64, main only"
 debootstrap --arch=amd64 --variant=minbase --components=main \
-    "$CODENAME" "$ROOTFS" "$MIRROR"
+    "$CODENAME" "$ROOTFS" "$MIRROR" "$SCRIPT"
 
 mkdir -p "$ROOTFS/etc/apt"
 cat > "$ROOTFS/etc/apt/sources.list" <<EOF
