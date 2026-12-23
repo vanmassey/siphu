@@ -1,5 +1,4 @@
-# Siphu package sources: Debian main only.
-# Replace CODENAME with the pinned Debian Stable codename during release builds.
-deb https://deb.debian.org/debian CODENAME main
-deb https://security.debian.org/debian-security CODENAME-security main
-deb https://deb.debian.org/debian CODENAME-updates main
+# Siphu Debian 13 (trixie) sources. main only.
+deb https://deb.debian.org/debian trixie main
+deb https://security.debian.org/debian-security trixie-security main
+deb https://deb.debian.org/debian trixie-updates main
