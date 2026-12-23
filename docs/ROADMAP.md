@@ -11,7 +11,7 @@
 - [x] Document GNU Linux-libre and Freesh packaging/trust requirements.\n- [ ] Verify Freesh keyring and repository metadata before integration.\n- [ ] Import GNU Linux-libre 7.4-gnu source and verify upstream signature.
 - [ ] Build amd64 kernel and headers as Debian packages.
 - [ ] Ensure initramfs contains no nonfree firmware.
-- [ ] Add bootloader configuration and QEMU boot test.
+- [x] Add initramfs firmware audit and QEMU boot-test scripts.\n- [ ] Pass the initramfs audit and QEMU boot test in CI.\n- [ ] Add bootloader configuration.
 - [ ] Test virtio disk, network, console, and shutdown.
 
 ## Desktop
