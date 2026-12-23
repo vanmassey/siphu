@@ -1,0 +1,40 @@
+name: Siphu build checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  policy-and-rootfs:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Check shell and Python syntax
+        run: |
+          sh -n scripts/bootstrap-rootfs.sh
+          python3 -m py_compile scripts/check-apt-policy.py
+
+      - name: Check repository APT policy
+        run: python3 scripts/check-apt-policy.py config/apt
+
+      - name: Install Debian bootstrap tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes debootstrap debian-archive-keyring
+
+      - name: Bootstrap minimal Debian root filesystem
+        run: |
+          sudo scripts/bootstrap-rootfs.sh "$RUNNER_TEMP/siphu-rootfs"
+          test -s "$RUNNER_TEMP/siphu-rootfs/etc/os-release"
+          grep -q '^VERSION_CODENAME=trixie$' "$RUNNER_TEMP/siphu-rootfs/etc/os-release"
+
+      - name: Verify generated APT sources
+        run: |
+          python3 scripts/check-apt-policy.py "$RUNNER_TEMP/siphu-rootfs/etc/apt"
+          grep -E '^deb .* trixie(-security|-updates)? main$' "$RUNNER_TEMP/siphu-rootfs/etc/apt/sources.list"
