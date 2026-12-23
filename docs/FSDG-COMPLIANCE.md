@@ -23,7 +23,9 @@ recommendations.
 
 For each package in a release, record exact name/version, licence, upstream
 source and hash, dependencies, firmware status, include/exclude decision,
-reviewer, and date.
+reviewer, and date. CI generates a package inventory and hashes the installed
+Debian copyright files as evidence. The inventory is a review aid, not an
+automated licence approval; every package still requires human review.
 
 ## Release gate
 
