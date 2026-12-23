@@ -22,23 +22,26 @@ check-deps:
 	fi
 
 bootstrap: check-deps
-	@if [ ! -f build/.bootstrap-complete ]; then \
+	@if [ ! -f build/.bootstrap-complete ] || [ ! -s "$(ROOTFS)/etc/os-release" ]; then \
 		mkdir -p build; \
 		$(SUDO) sh scripts/bootstrap-rootfs.sh "$(ROOTFS)"; \
 		touch build/.bootstrap-complete; \
 	else echo "Debian root filesystem already bootstrapped."; fi
 
 desktop: bootstrap
-	@if [ ! -f build/.desktop-complete ]; then \
+	@if [ ! -f build/.desktop-complete ] || ! $(SUDO) chroot "$(ROOTFS)" dpkg-query -W mate-desktop-environment-core lightdm network-manager >/dev/null 2>&1; then \
 		$(SUDO) sh scripts/install-desktop.sh "$(ROOTFS)"; \
 		touch build/.desktop-complete; \
 	else echo "MATE desktop already installed."; fi
 
 kernel: desktop
-	@if [ ! -f build/.kernel-complete ]; then \
+	@if [ ! -f build/.kernel-complete ] || [ ! -d "$(ROOTFS)/boot" ] || ! find "$(ROOTFS)/boot" -maxdepth 1 -type f -name "vmlinuz-*" | grep -q . || ! find "$(ROOTFS)/boot" -maxdepth 1 -type f -name "initrd.img-*" | grep -q .; then \
+		rm -f build/.kernel-complete; \
 		$(SUDO) sh scripts/install-linux-libre.sh "$(ROOTFS)"; \
+		test -n "$(find "$(ROOTFS)/boot" -maxdepth 1 -type f -name "vmlinuz-*" -print -quit)"; \
+		test -n "$(find "$(ROOTFS)/boot" -maxdepth 1 -type f -name "initrd.img-*" -print -quit)"; \
 		touch build/.kernel-complete; \
-	else echo "Linux-libre kernel already installed."; fi
+	else echo "Linux-libre kernel and initramfs already installed."; fi
 
 audit: kernel
 	$(SUDO) sh scripts/check-initramfs.sh "$(ROOTFS)"
