@@ -1,0 +1,4 @@
+# Debian archive components Siphu must never enable.
+contrib
+non-free
+non-free-firmware
