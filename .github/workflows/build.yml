@@ -58,3 +58,21 @@ jobs:
           sudo chroot "$RUNNER_TEMP/siphu-rootfs" dpkg-query -W 'linux-image-*'
           sudo sh scripts/check-initramfs.sh "$RUNNER_TEMP/siphu-rootfs"
           sudo sh scripts/test-qemu-boot.sh "$RUNNER_TEMP/siphu-rootfs"
+
+      - name: Generate package and source manifest
+        if: always()
+        run: |
+          if [ -d "$RUNNER_TEMP/siphu-rootfs/var/lib/dpkg" ]; then
+            sudo chroot "$RUNNER_TEMP/siphu-rootfs" dpkg-query -W -f='\${binary:Package}\t\${Version}\n' | sort > "$RUNNER_TEMP/siphu-packages.tsv"
+            cp "$RUNNER_TEMP/siphu-rootfs/etc/apt/sources.list" "$RUNNER_TEMP/siphu-sources.list" || true
+          fi
+
+      - name: Upload build manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: siphu-package-manifest
+          path: |
+            ${{ runner.temp }}/siphu-packages.tsv
+            ${{ runner.temp }}/siphu-sources.list
+          if-no-files-found: ignore
