@@ -23,6 +23,7 @@ check-deps:
 
 bootstrap: check-deps
 	@if [ ! -f build/.bootstrap-complete ] || [ ! -s "$(ROOTFS)/etc/os-release" ]; then \
+		set -e; \
 		mkdir -p build; \
 		$(SUDO) sh scripts/bootstrap-rootfs.sh "$(ROOTFS)"; \
 		touch build/.bootstrap-complete; \
@@ -30,12 +31,14 @@ bootstrap: check-deps
 
 desktop: bootstrap
 	@if [ ! -f build/.desktop-complete ] || ! $(SUDO) chroot "$(ROOTFS)" dpkg-query -W mate-desktop-environment-core lightdm network-manager >/dev/null 2>&1; then \
+		set -e; \
 		$(SUDO) sh scripts/install-desktop.sh "$(ROOTFS)"; \
 		touch build/.desktop-complete; \
 	else echo "MATE desktop already installed."; fi
 
 kernel: desktop
 	@if [ ! -f build/.kernel-complete ] || [ ! -d "$(ROOTFS)/boot" ] || ! find "$(ROOTFS)/boot" -maxdepth 1 -type f -name "vmlinuz-*" | grep -q . || ! find "$(ROOTFS)/boot" -maxdepth 1 -type f -name "initrd.img-*" | grep -q .; then \
+		set -e; \
 		rm -f build/.kernel-complete; \
 		$(SUDO) sh scripts/install-linux-libre.sh "$(ROOTFS)"; \
 		test -n "$(find "$(ROOTFS)/boot" -maxdepth 1 -type f -name "vmlinuz-*" -print -quit)"; \
