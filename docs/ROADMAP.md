@@ -5,10 +5,10 @@
 - [x] Debian main-only debootstrap bootstrap.
 - [x] APT policy checker and CI.
 - [ ] Pin Debian snapshot timestamps and bootstrap package versions.
-- [ ] Build rootfs in CI and archive manifests.
+- [ ] Confirm Debian rootfs CI passes and archive manifests.
 
 ## Kernel and boot
-- [ ] Import GNU Linux-libre 7.4-gnu source and verify upstream signature.
+- [x] Document GNU Linux-libre and Freesh packaging/trust requirements.\n- [ ] Verify Freesh keyring and repository metadata before integration.\n- [ ] Import GNU Linux-libre 7.4-gnu source and verify upstream signature.
 - [ ] Build amd64 kernel and headers as Debian packages.
 - [ ] Ensure initramfs contains no nonfree firmware.
 - [ ] Add bootloader configuration and QEMU boot test.
