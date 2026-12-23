@@ -1,0 +1,16 @@
+name: Siphu policy checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  apt-policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check APT components
+        run: python3 scripts/check-apt-policy.py config/apt
+      - name: Check bootstrap shell syntax
+        run: sh -n scripts/bootstrap-rootfs.sh
