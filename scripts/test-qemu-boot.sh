@@ -46,8 +46,8 @@ if [ "$STATUS" -ne 124 ] && [ "$STATUS" -ne 0 ]; then
     echo "QEMU exited unexpectedly with status $STATUS" >&2
     exit "$STATUS"
 fi
-if ! grep -Eiq 'login:|Debian GNU/Linux|Siphu' "$LOG"; then
-    echo "QEMU did not reach a recognisable userspace boot state" >&2
+if ! grep -Eiq 'login:' "$LOG"; then
+    echo "QEMU did not reach the serial login prompt" >&2
     exit 1
 fi
 
