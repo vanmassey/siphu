@@ -26,8 +26,8 @@ The repository currently contains a minimal Debian rootfs bootstrap, APT
 component policy checks, a proposed MATE package seed, and a kernel integration
 work item. It does not yet produce a complete bootable ISO.
 
-See [Building](docs/BUILDING.md), [Roadmap](docs/ROADMAP.md), and the
-[FSDG audit register](docs/FSDG-COMPLIANCE.md).
+See [Building](docs/BUILDING.md), [Kernel integration](docs/KERNEL.md),
+[Roadmap](docs/ROADMAP.md), and the [FSDG audit register](docs/FSDG-COMPLIANCE.md).
 
 ## Freedom policy
 
