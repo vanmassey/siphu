@@ -2,46 +2,44 @@
 
 ## Current state
 
-Siphu is in early development. The repository defines a Debian-derived build
-layout and a first root-filesystem bootstrap script. It does not yet produce a
-finished ISO installer.
+Siphu has a Debian 13 Trixie root filesystem bootstrap. It is not yet a
+finished installer or a complete bootable distribution.
 
 ## Build host
 
-Use a Debian Stable amd64 machine or VM. Install the free build dependencies
-from Debian's `main` component:
+Use Debian 13 amd64. Install build tools from Debian main:
 
 ```sh
-sudo apt install debootstrap ca-certificates git python3
+sudo apt update
+sudo apt install debootstrap ca-certificates git python3 qemu-system-x86
 ```
 
-The bootstrap script requires root privileges and a network connection.
-
-## Create a minimal Debian root filesystem
-
-From the repository root:
+## Bootstrap root filesystem
 
 ```sh
 sudo sh scripts/bootstrap-rootfs.sh ./build/rootfs
 ```
 
-The script uses Debian's debootstrap with `main` as the only component and
-writes an APT source list that contains only `main`. It deliberately does not
-install a Debian kernel; Siphu's Linux-libre kernel is a separate build step.
+The script uses debootstrap with only Debian's `main` component. It pins
+Trixie, clears inherited source fragments, and writes an APT source list that
+does not enable contrib or non-free components.
 
-## Important
+## Current limitations
 
-This is an engineering bootstrap, not a finished operating system image.
-It has not yet been validated as an installer, and the Linux-libre kernel
-package integration is still under development. Do not install it over a
-real machine or point it at a production disk.
+- The root filesystem is not yet bootable by itself.
+- Siphu's Linux-libre kernel is not yet packaged or integrated.
+- The MATE seed is a proposed package list, not an audited install.
+- No installer, initramfs policy, login provisioning, or live ISO exists.
+- The build has not yet been tested in QEMU or on physical hardware.
 
-## Next build stages
+Do not install this prototype over a real machine.
 
-1. Pin a Debian Stable release and snapshot.
-2. Build and package GNU Linux-libre for amd64.
-3. Integrate the kernel, initramfs, bootloader, and hardware support.
-4. Add a minimal MATE desktop after auditing its full dependency closure.
-5. Build a live ISO and installer.
-6. Test boot, install, upgrades, and hardware in QEMU.
-7. Publish complete package and source manifests.
+## Next engineering stages
+
+1. Pin Debian snapshot inputs for reproducible rootfs builds.
+2. Build GNU Linux-libre and package kernel plus headers as Debian packages.
+3. Build an initramfs that contains no nonfree firmware.
+4. Boot the rootfs in QEMU using virtio storage and networking.
+5. Add audited MATE packages and display manager.
+6. Build and test a live ISO and installer.
+7. Publish package/source manifests and checksums.
