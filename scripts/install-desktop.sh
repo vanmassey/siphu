@@ -45,6 +45,7 @@ EOF
 if command -v systemctl >/dev/null 2>&1; then
     systemctl --root="$ROOTFS" enable NetworkManager.service
     systemctl --root="$ROOTFS" enable lightdm.service
+    systemctl --root="$ROOTFS" enable serial-getty@ttyS0.service
 fi
 
 python3 "$CHECKER" "$ROOTFS/etc/apt"
