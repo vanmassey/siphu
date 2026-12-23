@@ -1,7 +1,14 @@
-# Proposed Siphu desktop seed. Not yet installed by bootstrap.
-# Audit the full transitive dependency closure before release.
+# Base system packages. All packages must come from Debian main.
+systemd-sysv
+dbus
+locales
+sudo
+ca-certificates
+network-manager
+
+# MATE graphical desktop.
 mate-desktop-environment-core
 lightdm
-network-manager
 network-manager-gnome
 synaptic
+xserver-xorg
