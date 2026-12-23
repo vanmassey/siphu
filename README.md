@@ -1,48 +1,42 @@
 # Siphu GNU/Linux
 
-Siphu is a Debian-derived GNU/Linux distribution project. Its goal is to
-provide a practical desktop operating system made exclusively from free
-software, suitable for eventual evaluation against the GNU Free System
-Distribution Guidelines (GNU FSDG).
+Siphu is a Debian-derived GNU/Linux distribution project aiming to provide a
+usable desktop system made exclusively from free software and eventually
+qualify for evaluation against the GNU Free System Distribution Guidelines.
 
-**Status: early development. Not yet installable. Not FSF-endorsed.**
+**Status: experimental development. Not yet installable. Not FSF-endorsed.**
 
-## Base system
+## Technical base
 
-Siphu follows a downstream distribution model similar to Trisquel's approach:
-track a stable upstream, maintain a cleaned package set, replace components
-that do not meet the project's freedom policy, and publish Siphu-specific
-configuration and artwork.
-
-- Upstream: Debian Stable.
-- Repository policy: Debian `main` only.
-- Kernel: GNU Linux-libre, built and packaged by Siphu.
-- Init: Debian's systemd base initially; any change requires a technical and
-  freedom audit.
-- Package manager: APT with Siphu-controlled repository configuration.
-- Desktop target: MATE, with a complete dependency audit.
+- Debian 13 "trixie" Stable, pinned by codename.
+- Debian archive component: `main` only.
+- Kernel: GNU Linux-libre, with Siphu packaging and integration.
+- Init: systemd from Debian main.
+- Package manager: APT, configured for Siphu's reviewed repositories.
+- Desktop: MATE, pending full dependency and licence audit.
 - Initial architecture: amd64.
 
-Debian's `contrib`, `non-free`, and `non-free-firmware` components are
-excluded. Siphu will not use Debian installation media that bundles nonfree
-firmware. Debian documents that these components contain software outside
-Debian's free `main` system:
-https://www.debian.org/doc/manuals/debian-reference/ch02.en.html
+Debian 13 Trixie is the current stable release. Siphu pins the codename rather
+than tracking the moving `stable` alias. See
+https://www.debian.org/releases/trixie/
 
-## Repository layout
+## Build status
 
-- `config/apt/`: Siphu's APT source policy.
-- `config/packages/`: package seeds and exclusion lists.
-- `scripts/`: repository preparation and build tooling.
-- `docs/`: build instructions, roadmap, and freedom audits.
+The repository currently contains a minimal Debian rootfs bootstrap, APT
+component policy checks, a proposed MATE package seed, and a kernel integration
+work item. It does not yet produce a complete bootable ISO.
 
-## Development
+See [Building](docs/BUILDING.md), [Roadmap](docs/ROADMAP.md), and the
+[FSDG audit register](docs/FSDG-COMPLIANCE.md).
 
-Read [the build guide](docs/BUILDING.md), [the roadmap](docs/ROADMAP.md), and
-[the FSDG compliance register](docs/FSDG-COMPLIANCE.md).
+## Freedom policy
 
-## FSF status
+Siphu excludes Debian `contrib`, `non-free`, and `non-free-firmware`.
+The final system must not ship nonfree firmware, proprietary drivers, nonfree
+applications, codecs, fonts, browser components, documentation, or package
+recommendations. Every installed package and its transitive dependencies must
+be audited. A Debian `main` origin is a starting point, not automatic proof
+that Siphu itself meets the GNU FSDG.
 
-Siphu is not endorsed or listed by the FSF. Endorsement is a goal, not a claim.
-A complete release must be audited and submitted to the FSF. Do not use FSF
-endorsement language or marks before formal approval.
+Siphu is not currently endorsed or listed by the FSF. Do not claim endorsement
+or use FSF marks before formal approval.
