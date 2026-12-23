@@ -20,6 +20,8 @@ jobs:
           sh -n scripts/bootstrap-rootfs.sh
           sh -n scripts/install-desktop.sh
           sh -n scripts/install-linux-libre.sh
+          sh -n scripts/check-initramfs.sh
+          sh -n scripts/test-qemu-boot.sh
           python3 -m py_compile scripts/check-apt-policy.py
 
       - name: Check repository APT policy
@@ -30,7 +32,7 @@ jobs:
       - name: Install Debian bootstrap tools
         run: |
           sudo apt-get update
-          sudo apt-get install --yes debootstrap debian-archive-keyring
+          sudo apt-get install --yes debootstrap debian-archive-keyring qemu-system-x86 e2fsprogs
 
       - name: Bootstrap minimal Debian root filesystem
         run: |
@@ -54,3 +56,5 @@ jobs:
           sudo apt-get install --yes wget gnupg
           sudo sh scripts/install-linux-libre.sh "$RUNNER_TEMP/siphu-rootfs"
           sudo chroot "$RUNNER_TEMP/siphu-rootfs" dpkg-query -W 'linux-image-*'
+          sudo sh scripts/check-initramfs.sh "$RUNNER_TEMP/siphu-rootfs"
+          sudo sh scripts/test-qemu-boot.sh "$RUNNER_TEMP/siphu-rootfs"
