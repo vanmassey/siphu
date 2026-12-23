@@ -32,7 +32,7 @@ jobs:
 
       - name: Bootstrap minimal Debian root filesystem
         run: |
-          sudo scripts/bootstrap-rootfs.sh "$RUNNER_TEMP/siphu-rootfs"
+          sudo sh scripts/bootstrap-rootfs.sh "$RUNNER_TEMP/siphu-rootfs"
           test -s "$RUNNER_TEMP/siphu-rootfs/etc/os-release"
           grep -q '^VERSION_CODENAME=trixie$' "$RUNNER_TEMP/siphu-rootfs/etc/os-release"
 
