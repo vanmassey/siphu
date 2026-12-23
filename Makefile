@@ -1,0 +1,54 @@
+.DEFAULT_GOAL := run
+SHELL := /bin/sh
+
+ROOTFS ?= build/rootfs
+SUDO ?= $(if $(filter 0,$(shell id -u)),,sudo)
+HOST_PACKAGES := debootstrap debian-archive-keyring qemu-system-x86 e2fsprogs wget gnupg
+
+.PHONY: run build bootstrap desktop kernel audit check-deps clean help
+
+run: build
+	$(SUDO) sh scripts/check-initramfs.sh "$(ROOTFS)"
+	sh scripts/test-qemu-boot.sh "$(ROOTFS)"
+
+build: kernel
+
+check-deps:
+	@missing=0; for command in debootstrap qemu-system-x86_64 mkfs.ext4 wget gpg dpkg-deb; do \
+		if ! command -v "$$command" >/dev/null 2>&1; then echo "Missing command: $$command"; missing=1; fi; \
+	done; \
+	if [ "$$missing" -ne 0 ]; then \
+		echo "Install host dependencies with: sudo apt install $(HOST_PACKAGES)"; exit 1; \
+	fi
+
+bootstrap: check-deps
+	@if [ ! -f build/.bootstrap-complete ]; then \
+		mkdir -p build; \
+		$(SUDO) sh scripts/bootstrap-rootfs.sh "$(ROOTFS)"; \
+		touch build/.bootstrap-complete; \
+	else echo "Debian root filesystem already bootstrapped."; fi
+
+desktop: bootstrap
+	@if [ ! -f build/.desktop-complete ]; then \
+		$(SUDO) sh scripts/install-desktop.sh "$(ROOTFS)"; \
+		touch build/.desktop-complete; \
+	else echo "MATE desktop already installed."; fi
+
+kernel: desktop
+	@if [ ! -f build/.kernel-complete ]; then \
+		$(SUDO) sh scripts/install-linux-libre.sh "$(ROOTFS)"; \
+		touch build/.kernel-complete; \
+	else echo "Linux-libre kernel already installed."; fi
+
+audit: kernel
+	$(SUDO) sh scripts/check-initramfs.sh "$(ROOTFS)"
+	python3 scripts/audit-package-licenses.py "$(ROOTFS)" > build/license-inventory.tsv
+
+clean:
+	rm -rf build
+
+help:
+	@echo "make        Build Siphu and launch it in QEMU"
+	@echo "make build  Build the Debian rootfs, MATE desktop and Linux-libre kernel"
+	@echo "make audit  Build Siphu and create a package licence inventory"
+	@echo "make clean  Remove generated build files"
