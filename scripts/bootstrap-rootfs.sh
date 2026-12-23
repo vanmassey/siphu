@@ -14,16 +14,8 @@ ROOTFS=$(realpath -m "$1")
 CODENAME=trixie
 MIRROR=${SIPHU_DEBIAN_MIRROR:-https://deb.debian.org/debian}
 DEBOOTSTRAP_BIN=$(command -v debootstrap)
-if [ -f /usr/share/debootstrap/scripts/trixie ]; then
-    SCRIPT=/usr/share/debootstrap/scripts/trixie
-else
-    SCRIPT=/usr/share/debootstrap/scripts/sid
-fi
-if [ ! -f "$SCRIPT" ]; then
-    echo "Your debootstrap installation has no usable Debian suite script." >&2
-    echo "Install or update debootstrap, then run make again." >&2
-    exit 1
-fi
+SCRIPT="$(dirname "$0")/debootstrap-trixie"
+export DEBOOTSTRAP_DIR=/usr/share/debootstrap
 
 if [ -e "$ROOTFS" ] && [ -n "$(find "$ROOTFS" -mindepth 1 -maxdepth 1 -print -quit)" ]; then
     echo "Refusing to bootstrap into a non-empty directory: $ROOTFS" >&2
