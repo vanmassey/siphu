@@ -13,7 +13,6 @@ fi
 ROOTFS=$(realpath -m "$1")
 CODENAME=trixie
 MIRROR=${SIPHU_DEBIAN_MIRROR:-https://deb.debian.org/debian}
-DEBOOTSTRAP_BIN=$(command -v debootstrap)
 SCRIPT="$(dirname "$0")/debootstrap-trixie"
 export DEBOOTSTRAP_DIR=/usr/share/debootstrap
 
@@ -25,7 +24,7 @@ fi
 mkdir -p "$ROOTFS"
 echo "Bootstrapping Debian 13 ($CODENAME), amd64, main only"
 debootstrap --arch=amd64 --variant=minbase --components=main \
-    --script="$SCRIPT" "$CODENAME" "$ROOTFS" "$MIRROR"
+    "$CODENAME" "$ROOTFS" "$MIRROR" "$SCRIPT"
 
 mkdir -p "$ROOTFS/etc/apt"
 cat > "$ROOTFS/etc/apt/sources.list" <<EOF
