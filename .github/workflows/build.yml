@@ -63,7 +63,7 @@ jobs:
         if: always()
         run: |
           if [ -d "$RUNNER_TEMP/siphu-rootfs/var/lib/dpkg" ]; then
-            sudo chroot "$RUNNER_TEMP/siphu-rootfs" dpkg-query -W -f='\${binary:Package}\t\${Version}\n' | sort > "$RUNNER_TEMP/siphu-packages.tsv"
+            sudo chroot "$RUNNER_TEMP/siphu-rootfs" dpkg-query -W -f='${binary:Package}\t${Version}\n' | sort > "$RUNNER_TEMP/siphu-packages.tsv"
             cp "$RUNNER_TEMP/siphu-rootfs/etc/apt/sources.list" "$RUNNER_TEMP/siphu-sources.list" || true
           fi
 
