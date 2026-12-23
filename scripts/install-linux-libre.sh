@@ -46,7 +46,6 @@ if grep -Eiq 'Components:.*(contrib|non-free)' "$SOURCE"; then
 fi
 
 echo "Freesh key fingerprints and source configuration verified"
-chroot "$ROOTFS" dpkg -i /dev/null 2>/dev/null || true
 cp "$DEB" "$ROOTFS/tmp/freesh-archive-keyring.deb"
 chroot "$ROOTFS" dpkg -i /tmp/freesh-archive-keyring.deb
 rm -f "$ROOTFS/tmp/freesh-archive-keyring.deb"
