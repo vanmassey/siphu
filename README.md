@@ -23,7 +23,7 @@ https://www.debian.org/releases/trixie/
 ## Build status
 
 The repository now contains an automated Debian rootfs bootstrap, a MATE
-desktop installation stage, a verified Freesh/Linux-libre integration stage,
+desktop installation stage, a Freesh/Linux-libre integration script with signing-key checks,
 initramfs firmware checks, and a QEMU boot test. GitHub Actions exercises the
 build pipeline. It does not yet produce a finished live ISO or installer.
 
