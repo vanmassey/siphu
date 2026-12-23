@@ -7,7 +7,7 @@ import sys
 
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(".")
 FORBIDDEN = {"contrib", "non-free", "non-free-firmware"}
-SOURCE_FILES = list(ROOT.glob("*.list")) + list(ROOT.glob("*.sources"))
+SOURCE_FILES = list(ROOT.glob("*.list")) + list(ROOT.glob("*.sources")) + [p for p in ROOT.glob("sources.list")]
 errors = []
 
 for path in SOURCE_FILES:
