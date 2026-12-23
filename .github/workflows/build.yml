@@ -19,6 +19,7 @@ jobs:
         run: |
           sh -n scripts/bootstrap-rootfs.sh
           sh -n scripts/install-desktop.sh
+          sh -n scripts/install-linux-libre.sh
           python3 -m py_compile scripts/check-apt-policy.py
 
       - name: Check repository APT policy
@@ -40,11 +41,16 @@ jobs:
       - name: Verify generated APT sources
         run: |
           python3 scripts/check-apt-policy.py "$RUNNER_TEMP/siphu-rootfs/etc/apt"
-          grep -E '^deb .* trixie(-security|-updates)? main
- "$RUNNER_TEMP/siphu-rootfs/etc/apt/sources.list"
+          grep -Eq '^deb .* trixie(-security|-updates)? main$' "$RUNNER_TEMP/siphu-rootfs/etc/apt/sources.list"
 
       - name: Install Siphu MATE desktop
         run: |
           sudo sh scripts/install-desktop.sh "$RUNNER_TEMP/siphu-rootfs"
           sudo chroot "$RUNNER_TEMP/siphu-rootfs" dpkg-query -W mate-desktop-environment-core lightdm network-manager
           test -L "$RUNNER_TEMP/siphu-rootfs/etc/systemd/system/display-manager.service"
+
+      - name: Install GNU Linux-libre kernel
+        run: |
+          sudo apt-get install --yes wget gnupg
+          sudo sh scripts/install-linux-libre.sh "$RUNNER_TEMP/siphu-rootfs"
+          sudo chroot "$RUNNER_TEMP/siphu-rootfs" dpkg-query -W 'linux-image-*'
