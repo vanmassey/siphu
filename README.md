@@ -22,9 +22,10 @@ https://www.debian.org/releases/trixie/
 
 ## Build status
 
-The repository currently contains a minimal Debian rootfs bootstrap, APT
-component policy checks, a proposed MATE package seed, and a kernel integration
-work item. It does not yet produce a complete bootable ISO.
+The repository now contains an automated Debian rootfs bootstrap, a MATE
+desktop installation stage, a verified Freesh/Linux-libre integration stage,
+initramfs firmware checks, and a QEMU boot test. GitHub Actions exercises the
+build pipeline. It does not yet produce a finished live ISO or installer.
 
 See [Building](docs/BUILDING.md), [Kernel integration](docs/KERNEL.md),
 [Roadmap](docs/ROADMAP.md), and the [FSDG audit register](docs/FSDG-COMPLIANCE.md).
