@@ -14,7 +14,16 @@ ROOTFS=$(realpath -m "$1")
 CODENAME=trixie
 MIRROR=${SIPHU_DEBIAN_MIRROR:-https://deb.debian.org/debian}
 DEBOOTSTRAP_BIN=$(command -v debootstrap)
-SCRIPT="$(dirname "$0")/debootstrap-trixie"
+if [ -f /usr/share/debootstrap/scripts/trixie ]; then
+    SCRIPT=/usr/share/debootstrap/scripts/trixie
+else
+    SCRIPT=/usr/share/debootstrap/scripts/sid
+fi
+if [ ! -f "$SCRIPT" ]; then
+    echo "Your debootstrap installation has no usable Debian suite script." >&2
+    echo "Install or update debootstrap, then run make again." >&2
+    exit 1
+fi
 
 if [ -e "$ROOTFS" ] && [ -n "$(find "$ROOTFS" -mindepth 1 -maxdepth 1 -print -quit)" ]; then
     echo "Refusing to bootstrap into a non-empty directory: $ROOTFS" >&2
@@ -24,7 +33,7 @@ fi
 mkdir -p "$ROOTFS"
 echo "Bootstrapping Debian 13 ($CODENAME), amd64, main only"
 debootstrap --arch=amd64 --variant=minbase --components=main \
-    "$CODENAME" "$ROOTFS" "$MIRROR" "$SCRIPT"
+    --script="$SCRIPT" "$CODENAME" "$ROOTFS" "$MIRROR"
 
 mkdir -p "$ROOTFS/etc/apt"
 cat > "$ROOTFS/etc/apt/sources.list" <<EOF
