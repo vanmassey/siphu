@@ -6,14 +6,23 @@ Siphu now has automated Debian root filesystem and desktop build stages.
 GNU Linux-libre integration is being tested in CI. The project is not yet a
 finished installer or a released bootable distribution.
 
-## Build host
+## Quick start
 
-Use Debian 13 amd64. Install tools from Debian main:
+On a Debian 13 amd64 host, install the build dependencies and run Siphu:
 
 ```sh
 sudo apt update
-sudo apt install debootstrap ca-certificates git python3 qemu-system-x86 e2fsprogs
+sudo apt install make debootstrap debian-archive-keyring qemu-system-x86 e2fsprogs wget gnupg
+git clone https://github.com/vanmassey/siphu.git
+cd siphu
+make
 ```
+
+The default `make` target builds the root filesystem, installs MATE and GNU Linux-libre, checks the initramfs, then launches QEMU. The first build downloads and installs packages and can take a while. Later runs reuse completed stages. Run `make clean` to remove generated build files and start again.
+
+## Manual build
+
+Individual stages are available as `make bootstrap`, `make desktop`, `make kernel`, and `make audit`.
 
 ## Bootstrap Debian
 
