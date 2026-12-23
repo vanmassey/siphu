@@ -1,30 +1,34 @@
 # Siphu roadmap
 
-## Foundation
-- [x] Public repository created.
-- [x] GNU Guix System selected as base.
-- [x] Linux-libre selected.
-- [x] Initial freedom policy and compliance register.
-- [ ] Pin Guix channels and package revisions.
-- [ ] Validate configuration on a clean Guix host.
+## Debian foundation
+- [x] Public repository and project policy.
+- [x] Select Debian Stable as upstream.
+- [x] Restrict APT policy to Debian main.
+- [x] Add minimal Debian rootfs bootstrap.
+- [ ] Pin Debian Stable codename and snapshot date.
+- [ ] Add automated rootfs build testing.
 
-## Bootable prototype
-- [ ] Produce x86_64 installation media.
-- [ ] Test UEFI and BIOS boot in QEMU.
-- [ ] Test installation to virtual disk.
-- [ ] Test networking, storage, users, shutdown, and upgrades.
-- [ ] Publish checksums and build logs.
+## Kernel and boot
+- [ ] Build GNU Linux-libre for amd64.
+- [ ] Package kernel and headers as Debian packages.
+- [ ] Build initramfs without nonfree firmware.
+- [ ] Boot rootfs in QEMU with virtual hardware.
 
 ## Desktop
-- [ ] Choose a desktop after dependency/licence audit.
-- [ ] Build Siphu visual identity, defaults, and first-run experience.
-- [ ] Add graphical package and system management.
-- [ ] Test on real laptops.
+- [ ] Audit MATE package closure.
+- [ ] Create Siphu desktop metapackage.
+- [ ] Add artwork, defaults, accessibility, and first-run setup.
+- [ ] Verify every default application and recommendation is free.
 
-## Release and FSF review
-- [ ] Pin source inputs and publish reproducible build process.
-- [ ] Add signed release metadata and security update policy.
-- [ ] Publish package and firmware audit reports.
-- [ ] Resolve all known freedom bugs.
+## Installer and release
+- [ ] Produce live ISO and installer.
+- [ ] Test UEFI and BIOS installation in QEMU.
+- [ ] Add package update and security response process.
+- [ ] Publish source manifests, checksums, and build logs.
+- [ ] Test on physical laptops.
+
+## FSF evaluation
+- [ ] Complete full GNU FSDG audit.
+- [ ] Resolve all freedom bugs.
 - [ ] Submit a complete release for FSF evaluation.
 - [ ] Claim endorsement only after formal acceptance.
