@@ -21,7 +21,9 @@ jobs:
           python3 -m py_compile scripts/check-apt-policy.py
 
       - name: Check repository APT policy
-        run: python3 scripts/check-apt-policy.py config/apt
+        run: |
+          python3 scripts/check-apt-policy.py config/apt
+          sh tests/test-apt-policy.sh
 
       - name: Install Debian bootstrap tools
         run: |
